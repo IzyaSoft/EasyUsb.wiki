@@ -17,3 +17,9 @@ std::shared_ptr<EasySoftUsb::UsbTransceiver> transceiver = std::shared_ptr<EasyS
 
 
 2) Close ~UsbTransceiver
+
+nothing to comment, but in case of use std::shared_ptr this could be done as : transceiver.reset();
+
+3) Write operation (to be continued ....)
+
+4) Read operation (to be continued ...
