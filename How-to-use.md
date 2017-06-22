@@ -12,7 +12,7 @@ Interface of EasyUsb is a quite simple with 2 methods: Read and Write, open occu
 Example:
 `
 std::vector<unsigned char> interfaces = {0, 1, 2, 3, 4};
-
+std::shared_ptr<EasySoftUsb::UsbTransceiver> transceiver = std::shared_ptr<EasySoftUsb::UsbTransceiver> (new EasySoftUsb::UsbTransceiver(0x2500, 0x0022, interfaces, 1); // timeout will be 2000ms, operation are async
 `
 
 
