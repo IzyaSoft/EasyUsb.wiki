@@ -20,6 +20,24 @@ std::shared_ptr<EasySoftUsb::UsbTransceiver> transceiver = std::shared_ptr<EasyS
 
 nothing to comment, but in case of use std::shared_ptr this could be done as : transceiver.reset();
 
-3) Write operation (to be continued ....)
+3) Write operation
 
-4) Read operation (to be continued ...
+`
+
+    std::vector<EasySoftUsb::TransferPacket> firmware = EasyUsrp::ImageLoader::GetFirmwareLoader().Load(firmareFile);
+  
+        for(std::vector<EasySoftUsb::TransferPacket>::iterator it = firmware.begin(); it != firmware.end(); it++)
+            _transceiver->Write(*it);
+
+`
+
+4) Read operation
+
+`
+
+    int bytesRead = 0;
+    EasySoftUsb::TransferPacket packet = EepromHelper::GetReadRequest();
+    _transceiver->Read(packet, bytesRead);
+    return packet._data;
+
+`
